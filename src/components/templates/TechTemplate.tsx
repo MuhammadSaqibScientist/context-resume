@@ -1,11 +1,22 @@
 // src/components/templates/TechTemplate.tsx
 import React from "react";
 import {
+  Mail,
+  Phone,
+  MapPin,
+  Globe,
+  GraduationCap,
+  Briefcase,
+  Code,
+  Award,
+} from "lucide-react";
+import {
   Profile,
   ExperienceItem,
   ProjectItem,
   CertificateItem,
   SkillItem,
+  EducationItem,
 } from "../../types/resume";
 
 interface TemplateProps {
@@ -15,6 +26,7 @@ interface TemplateProps {
   projects: ProjectItem[];
   certificates: CertificateItem[];
   skills: SkillItem[];
+  education: EducationItem[];
 }
 
 export function TechTemplate({
@@ -24,225 +36,352 @@ export function TechTemplate({
   projects,
   certificates,
   skills,
+  education,
 }: TemplateProps) {
-  // Split name into First Name / Surname for styling
-  const nameParts = profile.name.trim().split(" ");
-  const firstName = nameParts[0] || "";
-  const surname = nameParts.slice(1).join(" ") || "";
-
   return (
     <div style={styles.page}>
-      {/* LEFT SIDEBAR (YELLOW) */}
-      <aside style={styles.leftSidebar}>
-        {/* Circular Profile Image */}
-        <div style={styles.avatarContainer}>
-          {photoUrl ? (
-            <img src={photoUrl} alt={profile.name} style={styles.avatarImage} />
-          ) : (
-            <div style={styles.avatarPlaceholder}>
-              {firstName[0]}
-              {surname[0]}
-            </div>
-          )}
-        </div>
-
-        {/* PROFILE SUMMARY */}
-        <div style={styles.sidebarSection}>
-          <h3 style={styles.sidebarHeading}>PROFILE</h3>
-          <p style={styles.sidebarText}>{profile.summary}</p>
-        </div>
-
-        {/* CONTACT INFO */}
-        <div style={styles.sidebarSection}>
-          <h3 style={styles.sidebarHeading}>CONTACT</h3>
-          <ul style={styles.contactList}>
-            <li style={styles.contactItem}>
-              <span style={styles.icon}>✉</span> {profile.email}
-            </li>
-            <li style={styles.contactItem}>
-              <span style={styles.icon}>📞</span> {profile.phone}
-            </li>
-            <li style={styles.contactItem}>
-              <span style={styles.icon}>📍</span> {profile.location}
-            </li>
-            {profile.github && (
-              <li style={styles.contactItem}>
-                <span style={styles.icon}>💻</span> {profile.github}
-              </li>
+      {/* BACKGROUND DECORATION LAYER */}
+      <div style={styles.backgroundDesign}>
+        {/* You can stack as many decorative shape divs inside here as you want */}
+        <div style={styles.bgShapeTopRight} />
+        <div style={styles.bgShapeBottomLeft} />
+      </div>
+      {/* FOREGROUND CONTENT LAYER */}
+      <div style={styles.contentLayer}>
+        {/* HEADER AREA */}
+        <header style={styles.headerContainer}>
+          {/* Top-left Avatar */}
+          <div style={styles.avatarWrapper}>
+            {photoUrl ? (
+              <img
+                src={photoUrl}
+                alt={profile.name}
+                style={styles.avatarImage}
+              />
+            ) : (
+              <div style={styles.avatarPlaceholder}>
+                {profile.name.charAt(0)}
+              </div>
             )}
-          </ul>
-        </div>
-
-        {/* SKILLS */}
-        {skills.length > 0 && (
-          <div style={styles.sidebarSection}>
-            <h3 style={styles.sidebarHeading}>SKILLS</h3>
-            <div style={styles.skillsContainer}>
-              {skills.map((skill) => (
-                <div key={skill.id} style={styles.skillRow}>
-                  <div style={styles.skillName}>{skill.name}</div>
-                  <div style={styles.dotRating}>
-                    <span style={styles.dotFilled}>●</span>
-                    <span style={styles.dotFilled}>●</span>
-                    <span style={styles.dotFilled}>●</span>
-                    <span style={styles.dotFilled}>●</span>
-                    <span style={styles.dotEmpty}>●</span>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
-        )}
-      </aside>
 
-      {/* RIGHT MAIN COLUMN */}
-      <main style={styles.mainContent}>
-        {/* DARK TOP BANNER FOR NAME & TITLE */}
-        <header style={styles.topBanner}>
-          <h1 style={styles.nameHeader}>
-            {firstName.toUpperCase()}
-            <br />
-            {surname.toUpperCase()}
-          </h1>
-          <div style={styles.jobTitle}>{profile.title.toUpperCase()}</div>
+          {/* Name & Title */}
+          <div style={styles.headerTextGroup}>
+            <h1 style={styles.nameHeader}>{profile.name.toUpperCase()}</h1>
+            <div style={styles.underlineDivider} />
+            <div style={styles.jobTitle}>{profile.title}</div>
+          </div>
         </header>
 
-        {/* MAIN BODY CONTAINER */}
-        <div style={styles.mainBody}>
-          {/* PROFESSIONAL EXPERIENCE */}
-          {experiences.length > 0 && (
-            <section style={styles.mainSection}>
-              <h2 style={styles.sectionTitle}>PROFESSIONAL EXPERIENCE</h2>
-              {experiences.map((exp) => (
-                <div key={exp.id} style={styles.itemBlock}>
-                  <div style={styles.itemHeader}>
-                    <strong style={styles.itemRole}>
-                      {exp.role.toUpperCase()} | {exp.company}
-                    </strong>
-                  </div>
-                  <div style={styles.itemDates}>{exp.period}</div>
-                  <ul style={styles.bulletList}>
-                    {exp.achievements.map((ach, idx) => (
-                      <li key={idx} style={styles.bulletItem}>
-                        {ach}
-                      </li>
-                    ))}
-                  </ul>
+        {/* TWO COLUMN GRID CONTENT */}
+        <div style={styles.contentGrid}>
+          {/* LEFT COLUMN */}
+          <div style={styles.leftColumn}>
+            {/* image */}
+            <div style={styles.avatarWrapper}>
+              {photoUrl ? (
+                <img
+                  src={photoUrl}
+                  alt={profile.name}
+                  style={styles.avatarImage}
+                />
+              ) : (
+                <div style={styles.avatarPlaceholder}>
+                  {profile.name.charAt(0)}
                 </div>
-              ))}
-            </section>
-          )}
+              )}
+            </div>
+            {/* Contact Details Card */}
+            <div style={styles.Negativecard}>
+              <ul style={styles.contactList}>
+                <li style={styles.contactItem}>
+                  <Mail size={15} style={styles.contactIcon} />
+                  <span>{profile.email}</span>
+                </li>
+                <li style={styles.contactItem}>
+                  <Phone size={15} style={styles.contactIcon} />
+                  <span>{profile.phone}</span>
+                </li>
+                <li style={styles.contactItem}>
+                  <MapPin size={15} style={styles.contactIcon} />
+                  <span>{profile.location}</span>
+                </li>
+                {profile.github && (
+                  <li style={styles.contactItem}>
+                    <Globe size={15} style={styles.contactIcon} />
+                    <span>{profile.github}</span>
+                  </li>
+                )}
+              </ul>
+            </div>
 
-          {/* PROJECTS */}
-          {projects.length > 0 && (
-            <section style={styles.mainSection}>
-              <h2 style={styles.sectionTitle}>PROJECTS</h2>
-              {projects.map((proj) => (
-                <div key={proj.id} style={styles.itemBlock}>
-                  <div style={styles.itemHeader}>
-                    <strong style={styles.itemRole}>
-                      {proj.title.toUpperCase()} | {proj.category}
+            {/* Summary / Objective */}
+            {profile.summary && (
+              <div style={styles.card}>
+                <div style={styles.sectionHeader}>OBJECTIVE</div>
+                <p style={styles.cardText}>{profile.summary}</p>
+              </div>
+            )}
+
+            {/* Skills Card */}
+            {skills.length > 0 && (
+              <div style={styles.card}>
+                <div style={styles.sectionHeader}>SKILLS</div>
+                {skills.map((skill) => (
+                  <div key={skill.id} style={styles.skillBlock}>
+                    <strong style={styles.skillCategory}>
+                      {skill.category}
                     </strong>
+                    <div style={styles.cardText}>- {skill.name}</div>
+                    {skill.details && (
+                      <div style={styles.skillSubtext}>{skill.details}</div>
+                    )}
                   </div>
-                  <p style={styles.itemDesc}>{proj.description}</p>
-                  {proj.techStack.length > 0 && (
-                    <div style={styles.techStackText}>
-                      Technologies: {proj.techStack.join(", ")}
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* RIGHT COLUMN */}
+          <div style={styles.rightColumn}>
+            {/* Education Card */}
+            {education && education.length > 0 && (
+              <div style={styles.card}>
+                <div style={styles.sectionHeader}>EDUCATION</div>
+                {education.map((edu) => (
+                  <div key={edu.id} style={styles.itemBlock}>
+                    <div style={styles.itemSubHeader}>
+                      <GraduationCap size={16} style={styles.itemIcon} />
+                      <strong>{edu.institution}</strong>, {edu.degree}
                     </div>
-                  )}
-                </div>
-              ))}
-            </section>
-          )}
-
-          {/* CERTIFICATIONS & EDUCATION */}
-          {certificates.length > 0 && (
-            <section style={styles.mainSection}>
-              <h2 style={styles.sectionTitle}>CERTIFICATIONS</h2>
-              {certificates.map((cert) => (
-                <div key={cert.id} style={styles.timelineBlock}>
-                  <span style={styles.timelineDot}>●</span>
-                  <div style={styles.timelineContent}>
-                    <strong>
-                      {cert.title.toUpperCase()} | {cert.date}
-                    </strong>
-                    <div style={styles.timelineMeta}>{cert.issuer}</div>
+                    <div style={styles.itemDates}>{edu.period}</div>
+                    {edu.details && (
+                      <div style={styles.cardText}>{edu.details}</div>
+                    )}
                   </div>
-                </div>
-              ))}
-            </section>
-          )}
+                ))}
+              </div>
+            )}
+
+            {/* Work Experience Card */}
+            {experiences.length > 0 && (
+              <div style={styles.card}>
+                <div style={styles.sectionHeader}>WORK EXPERIENCE</div>
+                {experiences.map((exp) => (
+                  <div key={exp.id} style={styles.itemBlock}>
+                    <div style={styles.itemSubHeader}>
+                      <Briefcase size={16} style={styles.itemIcon} />
+                      <strong>{exp.company}</strong>, {exp.role}
+                    </div>
+                    <div style={styles.itemDates}>{exp.period}</div>
+                    <div style={{ marginTop: "4px" }}>
+                      <span style={styles.subLabel}>
+                        Main responsibilities:
+                      </span>
+                      {exp.achievements.map((ach, idx) => (
+                        <div key={idx} style={styles.bulletItem}>
+                          - {ach}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Projects Card */}
+            {projects.length > 0 && (
+              <div style={styles.card}>
+                <div style={styles.sectionHeader}>PROJECTS</div>
+                {projects.map((proj) => (
+                  <div key={proj.id} style={styles.itemBlock}>
+                    <div style={styles.itemSubHeader}>
+                      <Code size={16} style={styles.itemIcon} />
+                      <strong>{proj.title}</strong> | {proj.category}
+                    </div>
+                    <p style={styles.cardText}>{proj.description}</p>
+                    {proj.techStack.length > 0 && (
+                      <div style={styles.techText}>
+                        Tech: {proj.techStack.join(", ")}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Certifications Card */}
+            {certificates.length > 0 && (
+              <div style={styles.card}>
+                <div style={styles.sectionHeader}>CERTIFICATIONS</div>
+                {certificates.map((cert) => (
+                  <div key={cert.id} style={styles.itemBlock}>
+                    <div style={styles.itemSubHeader}>
+                      <Award size={16} style={styles.itemIcon} />
+                      <strong>{cert.title}</strong>
+                    </div>
+                    <div style={styles.itemDates}>
+                      {cert.issuer} ({cert.date})
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
 
-// EXACT MATCH STYLING DICTIONARY
+// STYLING DICTIONARY
 const styles: { [key: string]: React.CSSProperties } = {
   page: {
-    display: "flex",
     width: "210mm",
     minHeight: "297mm",
-    backgroundColor: "#ffffff",
-    color: "#1a1a1a",
-    fontFamily: "'Helvetica Neue', Arial, sans-serif",
+    // backgroundColor: "#FBEBD8",
+    padding: "30px 24px",
+    color: "#4A4A4A",
+    fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
     boxSizing: "border-box",
     margin: "0 auto",
   },
+  backgroundDesign: {
+    position: "absolute",
+    backgroundColor: "#f5f5f5",
+    top: 0,
+    left: 0,
+    width: "100%",
+    height: "100%",
+    zIndex: 1,
+    pointerEvents: "none",
+  },
 
-  /* LEFT SIDEBAR */
-  leftSidebar: {
-    width: "70mm",
-    backgroundColor: "#FFC83B", // Vibrant Yellow
-    padding: "30px 20px",
-    display: "flex",
-    flexDirection: "column",
-    gap: "28px",
+  // Sample Decorative Shape 1 (Top Accent Slash)
+  bgShapeTopRight: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    width: "40%",
+    height: "30%",
+    backgroundColor: "#e3e3e3",
+    clipPath: "polygon(0 0, 0 100%, 100% 0)",
+  },
+
+  // Sample Decorative Shape 2 (Bottom Decorative Box)
+  bgShapeBottomLeft: {
+    position: "absolute",
+    bottom: 0,
+    left: 0,
+    width: "100%",
+    height: "70%",
+    backgroundColor: "#f5cfb4",
+    opacity: 0.9,
+    clipPath: "polygon(0 0, 0 100%, 100% 100%)",
+  },
+
+  // Foreground Content Layer
+  contentLayer: {
+    position: "relative",
+    zIndex: 2, // Sits above backgroundDesign (zIndex: 1)
+    padding: "30px 0px",
+    width: "100%",
+    height: "100%",
     boxSizing: "border-box",
   },
-  avatarContainer: {
+  headerContainer: {
     display: "flex",
-    justifyContent: "center",
-    marginBottom: "10px",
+    alignItems: "flex-end",
+    justifyContent: "space-between",
+    marginBottom: "24px",
+    paddingLeft: "10px",
+    paddingRight: "20px",
+  },
+  avatarWrapper: {
+    width: "100%",
+    textAlign: "center",
   },
   avatarImage: {
-    width: "120px",
-    height: "120px",
+    width: "180px",
+    height: "180px",
     borderRadius: "50%",
     objectFit: "cover",
-    border: "3px solid #ffffff",
+    border: "4px solid #ffffff",
+    boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
   },
   avatarPlaceholder: {
-    width: "120px",
-    height: "120px",
+    width: "180px",
+    height: "180px",
     borderRadius: "50%",
-    backgroundColor: "#1a1a1a",
+    backgroundColor: "#F7A86B",
     color: "#ffffff",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    fontSize: "2rem",
+    fontSize: "3rem",
     fontWeight: "bold",
   },
-  sidebarSection: {
+  Negativecard: {
+    backgroundColor: "#FFFFFF",
+    borderRadius: "8px",
+    padding: "16px",
+    boxShadow: "0 2px 6px rgba(0, 0, 0, 0.04)",
+    marginTop: "-40px",
+  },
+  headerTextGroup: {
+    flex: 1,
+    textAlign: "center",
+    paddingBottom: "10px",
+  },
+  nameHeader: {
+    fontSize: "2.2rem",
+    fontWeight: "700",
+    letterSpacing: "3px",
+    color: "#2C2C2C",
+    margin: 0,
+  },
+  underlineDivider: {
+    width: "280px",
+    height: "1.5px",
+    backgroundColor: "#999999",
+    margin: "8px auto 6px auto",
+  },
+  jobTitle: {
+    fontSize: "1.1rem",
+    color: "#666666",
+    fontWeight: "400",
+  },
+  contentGrid: {
+    display: "flex",
+    gap: "18px",
+  },
+  leftColumn: {
+    width: "36%",
     display: "flex",
     flexDirection: "column",
+    gap: "18px",
   },
-  sidebarHeading: {
-    fontSize: "0.9rem",
-    fontWeight: 800,
+  rightColumn: {
+    width: "64%",
+    display: "flex",
+    flexDirection: "column",
+    gap: "18px",
+  },
+  card: {
+    backgroundColor: "#FFFFFF",
+    borderRadius: "8px",
+    padding: "16px",
+    boxShadow: "0 2px 6px rgba(0, 0, 0, 0.04)",
+  },
+  sectionHeader: {
+    backgroundColor: "#febd88",
+    color: "#222",
+    fontSize: "0.88rem",
+    fontWeight: "700",
     letterSpacing: "1px",
-    color: "#1a1a1a",
-    marginBottom: "10px",
-    borderBottom: "2px solid #1a1a1a",
-    paddingBottom: "4px",
-  },
-  sidebarText: {
-    fontSize: "0.8rem",
-    lineHeight: "1.5",
-    color: "#222222",
-    margin: 0,
+    padding: "6px 12px",
+    borderRadius: "4px",
+    marginBottom: "12px",
   },
   contactList: {
     listStyle: "none",
@@ -254,136 +393,74 @@ const styles: { [key: string]: React.CSSProperties } = {
   },
   contactItem: {
     fontSize: "0.78rem",
-    color: "#1a1a1a",
+    color: "#555555",
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
     wordBreak: "break-all",
   },
-  icon: {
-    marginRight: "6px",
+  contactIcon: {
+    color: "#F7A86B",
+    flexShrink: 0,
   },
-  skillsContainer: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "12px",
-  },
-  skillRow: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "4px",
-  },
-  skillName: {
-    fontSize: "0.8rem",
-    fontWeight: 600,
-    color: "#1a1a1a",
-  },
-  dotRating: {
-    display: "flex",
-    gap: "6px",
-    fontSize: "0.85rem",
-  },
-  dotFilled: {
-    color: "#1a1a1a",
-  },
-  dotEmpty: {
-    color: "#D1A327",
-  },
-
-  /* RIGHT MAIN COLUMN */
-  mainContent: {
-    flex: 1,
-    backgroundColor: "#ffffff",
-    display: "flex",
-    flexDirection: "column",
-  },
-  topBanner: {
-    backgroundColor: "#1A1412", // Dark Charcoal/Black
-    color: "#ffffff",
-    padding: "36px 30px",
-  },
-  nameHeader: {
-    fontSize: "2.2rem",
-    fontWeight: 800,
-    letterSpacing: "1.5px",
-    lineHeight: "1.1",
+  cardText: {
+    fontSize: "0.78rem",
+    lineHeight: "1.45",
+    color: "#4A4A4A",
     margin: 0,
   },
-  jobTitle: {
-    fontSize: "0.85rem",
-    letterSpacing: "1px",
-    color: "#cccccc",
-    marginTop: "14px",
-    fontWeight: 500,
-  },
-  mainBody: {
-    padding: "30px",
-    display: "flex",
-    flexDirection: "column",
-    gap: "24px",
-  },
-  mainSection: {
-    display: "flex",
-    flexDirection: "column",
-  },
-  sectionTitle: {
-    fontSize: "0.95rem",
-    fontWeight: 800,
-    letterSpacing: "1px",
-    color: "#1a1a1a",
-    borderBottom: "2px solid #1a1a1a",
-    paddingBottom: "4px",
-    marginBottom: "16px",
-    marginTop: 0,
-  },
   itemBlock: {
-    marginBottom: "14px",
+    marginBottom: "12px",
   },
-  itemHeader: {
-    fontSize: "0.85rem",
-    color: "#333333",
+  itemSubHeader: {
+    fontSize: "0.82rem",
+    color: "#2C2C2C",
+    display: "flex",
+    alignItems: "center",
+    gap: "6px",
   },
-  itemRole: {
-    color: "#1a1a1a",
+  itemIcon: {
+    color: "#F7A86B",
+    flexShrink: 0,
   },
   itemDates: {
-    fontSize: "0.78rem",
-    color: "#666666",
-    margin: "2px 0 6px 0",
-  },
-  itemDesc: {
-    fontSize: "0.8rem",
-    lineHeight: "1.4",
-    margin: "4px 0",
-    color: "#333333",
-  },
-  techStackText: {
     fontSize: "0.75rem",
-    color: "#666666",
-    fontStyle: "italic",
+    color: "#888888",
+    margin: "2px 0 4px 22px",
   },
-  bulletList: {
-    margin: "4px 0 0 0",
-    paddingLeft: "16px",
+  subLabel: {
+    fontSize: "0.78rem",
+    fontWeight: "600",
+    color: "#4A4A4A",
+    display: "block",
+    marginBottom: "2px",
   },
   bulletItem: {
-    fontSize: "0.8rem",
+    fontSize: "0.78rem",
     lineHeight: "1.4",
-    color: "#333333",
-    marginBottom: "3px",
+    color: "#4A4A4A",
+    paddingLeft: "6px",
+    marginBottom: "2px",
   },
-  timelineBlock: {
-    display: "flex",
-    gap: "10px",
-    alignItems: "flex-start",
-    marginBottom: "10px",
+  skillBlock: {
+    marginBottom: "8px",
   },
-  timelineDot: {
-    color: "#FFC83B",
-    fontSize: "0.9rem",
-  },
-  timelineContent: {
+  skillCategory: {
     fontSize: "0.8rem",
+    color: "#2C2C2C",
+    display: "block",
+    marginBottom: "2px",
   },
-  timelineMeta: {
+  skillSubtext: {
+    fontSize: "0.73rem",
+    color: "#777777",
+    fontStyle: "italic",
+    paddingLeft: "10px",
+  },
+  techText: {
+    fontSize: "0.73rem",
     color: "#666666",
-    fontSize: "0.75rem",
+    fontStyle: "italic",
+    marginTop: "2px",
   },
 };
