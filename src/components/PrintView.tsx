@@ -31,6 +31,9 @@ export function PrintView({ data, config, onBack }: Props) {
     shouldInclude(cert.tags),
   );
   const filteredSkills = data.skills.filter((sk) => shouldInclude(sk.tags));
+  const filteredEducation = (data.education || []).filter((edu) =>
+    shouldInclude(edu.tags || []),
+  );
 
   const renderTemplate = () => {
     const props = {
@@ -40,6 +43,7 @@ export function PrintView({ data, config, onBack }: Props) {
       projects: filteredProjects,
       certificates: filteredCertificates,
       skills: filteredSkills,
+      education: filteredEducation,
     };
 
     switch (config.selectedTemplate) {

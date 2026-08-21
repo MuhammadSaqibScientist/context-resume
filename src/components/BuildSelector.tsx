@@ -83,6 +83,16 @@ export function BuildSelector({
             ))}
 
             <h4 style={{ marginTop: "16px" }}>
+              Education ({(data.education || []).length})
+            </h4>
+            {(data.education || []).map((edu) => (
+              <div key={edu.id} style={styles.inventoryRow}>
+                <strong>{edu.institution}</strong> — {edu.degree} ({edu.grade})
+                ({edu.period})
+              </div>
+            ))}
+
+            <h4 style={{ marginTop: "16px" }}>
               Certificates ({data.certificates.length})
             </h4>
             {data.certificates.map((cert) => (

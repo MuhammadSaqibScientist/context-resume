@@ -22,6 +22,7 @@ export interface Education {
   location: string;
   period: string;
   details?: string;
+  grade?: string;
 }
 
 export interface Certificate {

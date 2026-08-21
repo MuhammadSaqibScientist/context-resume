@@ -38,6 +38,7 @@ export function TechTemplate({
   skills,
   education,
 }: TemplateProps) {
+  let rightColumnCardCount = 0;
   return (
     <div style={styles.page}>
       {/* BACKGROUND DECORATION LAYER */}
@@ -48,31 +49,6 @@ export function TechTemplate({
       </div>
       {/* FOREGROUND CONTENT LAYER */}
       <div style={styles.contentLayer}>
-        {/* HEADER AREA */}
-        <header style={styles.headerContainer}>
-          {/* Top-left Avatar */}
-          <div style={styles.avatarWrapper}>
-            {photoUrl ? (
-              <img
-                src={photoUrl}
-                alt={profile.name}
-                style={styles.avatarImage}
-              />
-            ) : (
-              <div style={styles.avatarPlaceholder}>
-                {profile.name.charAt(0)}
-              </div>
-            )}
-          </div>
-
-          {/* Name & Title */}
-          <div style={styles.headerTextGroup}>
-            <h1 style={styles.nameHeader}>{profile.name.toUpperCase()}</h1>
-            <div style={styles.underlineDivider} />
-            <div style={styles.jobTitle}>{profile.title}</div>
-          </div>
-        </header>
-
         {/* TWO COLUMN GRID CONTENT */}
         <div style={styles.contentGrid}>
           {/* LEFT COLUMN */}
@@ -144,50 +120,83 @@ export function TechTemplate({
 
           {/* RIGHT COLUMN */}
           <div style={styles.rightColumn}>
+            {/* Name & Title */}
+            <div style={styles.headerTextGroup}>
+              <h1 style={styles.nameHeader}>{profile.name.toUpperCase()}</h1>
+              <div style={styles.underlineDivider} />
+              <div style={styles.jobTitle}>{profile.title}</div>
+            </div>
             {/* Education Card */}
-            {education && education.length > 0 && (
-              <div style={styles.card}>
-                <div style={styles.sectionHeader}>EDUCATION</div>
-                {education.map((edu) => (
-                  <div key={edu.id} style={styles.itemBlock}>
-                    <div style={styles.itemSubHeader}>
-                      <GraduationCap size={16} style={styles.itemIcon} />
-                      <strong>{edu.institution}</strong>, {edu.degree}
-                    </div>
-                    <div style={styles.itemDates}>{edu.period}</div>
-                    {edu.details && (
-                      <div style={styles.cardText}>{edu.details}</div>
-                    )}
+            {education &&
+              education.length > 0 &&
+              (() => {
+                rightColumnCardCount++;
+                const isFirst = rightColumnCardCount === 1;
+                return (
+                  <div
+                    style={{
+                      ...styles.card,
+                      ...(isFirst ? styles.Negativecard : {}),
+                    }}
+                  >
+                    <div style={styles.sectionHeader}>EDUCATION</div>
+                    {education.map((edu) => (
+                      <div key={edu.id} style={styles.itemBlock}>
+                        <div style={styles.itemSubHeader}>
+                          <GraduationCap size={16} style={styles.itemIcon} />
+                          <strong>{edu.institution}</strong>, {edu.degree}
+                        </div>
+                        <div style={styles.itemDates}>
+                          {edu.period}
+                          {edu.grade && (
+                            <span style={styles.gradeBadge}> {edu.grade}</span>
+                          )}
+                        </div>
+
+                        {edu.details && (
+                          <div style={styles.cardText}>{edu.details}</div>
+                        )}
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            )}
+                );
+              })()}
 
             {/* Work Experience Card */}
-            {experiences.length > 0 && (
-              <div style={styles.card}>
-                <div style={styles.sectionHeader}>WORK EXPERIENCE</div>
-                {experiences.map((exp) => (
-                  <div key={exp.id} style={styles.itemBlock}>
-                    <div style={styles.itemSubHeader}>
-                      <Briefcase size={16} style={styles.itemIcon} />
-                      <strong>{exp.company}</strong>, {exp.role}
-                    </div>
-                    <div style={styles.itemDates}>{exp.period}</div>
-                    <div style={{ marginTop: "4px" }}>
-                      <span style={styles.subLabel}>
-                        Main responsibilities:
-                      </span>
-                      {exp.achievements.map((ach, idx) => (
-                        <div key={idx} style={styles.bulletItem}>
-                          - {ach}
+            {experiences.length > 0 &&
+              (() => {
+                rightColumnCardCount++;
+                const isFirst = rightColumnCardCount === 1;
+                return (
+                  <div
+                    style={{
+                      ...styles.card,
+                      ...(isFirst ? styles.Negativecard : {}),
+                    }}
+                  >
+                    <div style={styles.sectionHeader}>WORK EXPERIENCE</div>
+                    {experiences.map((exp) => (
+                      <div key={exp.id} style={styles.itemBlock}>
+                        <div style={styles.itemSubHeader}>
+                          <Briefcase size={16} style={styles.itemIcon} />
+                          <strong>{exp.company}</strong>, {exp.role}
                         </div>
-                      ))}
-                    </div>
+                        <div style={styles.itemDates}>{exp.period}</div>
+                        <div style={{ marginTop: "4px" }}>
+                          <span style={styles.subLabel}>
+                            Main responsibilities:
+                          </span>
+                          {exp.achievements.map((ach, idx) => (
+                            <div key={idx} style={styles.bulletItem}>
+                              - {ach}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            )}
+                );
+              })()}
 
             {/* Projects Card */}
             {projects.length > 0 && (
@@ -240,7 +249,7 @@ const styles: { [key: string]: React.CSSProperties } = {
     width: "210mm",
     minHeight: "297mm",
     // backgroundColor: "#FBEBD8",
-    padding: "30px 24px",
+    padding: "20px 24px",
     color: "#4A4A4A",
     fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
     boxSizing: "border-box",
@@ -284,29 +293,26 @@ const styles: { [key: string]: React.CSSProperties } = {
   contentLayer: {
     position: "relative",
     zIndex: 2, // Sits above backgroundDesign (zIndex: 1)
-    padding: "30px 0px",
+    padding: "0px",
     width: "100%",
     height: "100%",
     boxSizing: "border-box",
   },
-  headerContainer: {
-    display: "flex",
-    alignItems: "flex-end",
-    justifyContent: "space-between",
-    marginBottom: "24px",
-    paddingLeft: "10px",
-    paddingRight: "20px",
-  },
   avatarWrapper: {
     width: "100%",
-    textAlign: "center",
+    height: "200px",
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "center",
+    alignItems: "center",
+    zIndex: 4,
   },
   avatarImage: {
     width: "180px",
     height: "180px",
     borderRadius: "50%",
     objectFit: "cover",
-    border: "4px solid #ffffff",
+    border: "5px solid #ffffff",
     boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
   },
   avatarPlaceholder: {
@@ -327,27 +333,31 @@ const styles: { [key: string]: React.CSSProperties } = {
     padding: "16px",
     boxShadow: "0 2px 6px rgba(0, 0, 0, 0.04)",
     marginTop: "-40px",
+    zIndex: 3,
   },
   headerTextGroup: {
-    flex: 1,
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "center",
+    height: "200px",
     textAlign: "center",
-    paddingBottom: "10px",
   },
   nameHeader: {
-    fontSize: "2.2rem",
+    fontSize: "2.5rem",
     fontWeight: "700",
     letterSpacing: "3px",
+    paddingBottom: "4px",
     color: "#2C2C2C",
     margin: 0,
   },
   underlineDivider: {
-    width: "280px",
-    height: "1.5px",
-    backgroundColor: "#999999",
+    width: "80%",
+    height: "2px",
+    backgroundColor: "#888888",
     margin: "8px auto 6px auto",
   },
   jobTitle: {
-    fontSize: "1.1rem",
+    fontSize: "1.4rem",
     color: "#666666",
     fontWeight: "400",
   },
@@ -462,5 +472,14 @@ const styles: { [key: string]: React.CSSProperties } = {
     color: "#666666",
     fontStyle: "italic",
     marginTop: "2px",
+  },
+  gradeBadge: {
+    fontWeight: "600",
+    color: "#2C2C2C",
+    backgroundColor: "#FBEBD8",
+    padding: "3px",
+    borderRadius: "2px",
+    fontSize: "0.72rem",
+    marginLeft: "4px",
   },
 };

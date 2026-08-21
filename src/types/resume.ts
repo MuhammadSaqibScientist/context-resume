@@ -7,6 +7,7 @@ export interface EducationItem {
   location: string;
   period: string;
   details?: string;
+  grade?: string;
   tags: string[];
 }
 

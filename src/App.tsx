@@ -87,7 +87,7 @@ export function App() {
               fontWeight: activePage === "print" ? "bold" : "normal",
             }}
           >
-            3. Print Preview 🖨️
+            3. Print Preview
           </button>
         </nav>
       </header>

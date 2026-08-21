@@ -154,6 +154,7 @@ export function MasterDataEditor({ data, onSave }: Props) {
       location: "Location",
       period: "2020 - 2024",
       details: "Major coursework or distinction",
+      grade: "3.12/4.00",
       tags: [],
     };
     updateData({ ...formData, education: [newEdu, ...formData.education] });
@@ -638,6 +639,7 @@ export function MasterDataEditor({ data, onSave }: Props) {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
+            marginBottom: "12px",
           }}
         >
           <h3>5. Education ({(formData.education || []).length})</h3>
@@ -652,41 +654,75 @@ export function MasterDataEditor({ data, onSave }: Props) {
             + Add Education
           </button>
         </div>
+
         {(formData.education || []).map((edu) => (
           <div key={edu.id} style={itemCardStyle}>
             <div style={styles.grid2}>
-              <input
-                style={styles.input}
-                placeholder="Degree"
-                value={edu.degree}
-                onChange={(e) =>
-                  updateEducation(edu.id, "degree", e.target.value)
-                }
-              />
-              <input
-                style={styles.input}
-                placeholder="Institution"
-                value={edu.institution}
-                onChange={(e) =>
-                  updateEducation(edu.id, "institution", e.target.value)
-                }
-              />
-              <input
-                style={styles.input}
-                placeholder="Period / Status"
-                value={edu.period}
-                onChange={(e) =>
-                  updateEducation(edu.id, "period", e.target.value)
-                }
-              />
-              <input
-                style={styles.input}
-                placeholder="Location"
-                value={edu.location}
-                onChange={(e) =>
-                  updateEducation(edu.id, "location", e.target.value)
-                }
-              />
+              {/* Degree Field */}
+              <div>
+                <label style={labelStyle}>Degree / Program</label>
+                <input
+                  style={styles.input}
+                  placeholder="e.g. BS Computer Science / ICS"
+                  value={edu.degree || ""}
+                  onChange={(e) =>
+                    updateEducation(edu.id, "degree", e.target.value)
+                  }
+                />
+              </div>
+
+              {/* Institution Field */}
+              <div>
+                <label style={labelStyle}>Institution / Board</label>
+                <input
+                  style={styles.input}
+                  placeholder="e.g. IIUI / BISE Rawalpindi"
+                  value={edu.institution || ""}
+                  onChange={(e) =>
+                    updateEducation(edu.id, "institution", e.target.value)
+                  }
+                />
+              </div>
+
+              {/* Period Field */}
+              <div>
+                <label style={labelStyle}>Period / Status</label>
+                <input
+                  style={styles.input}
+                  placeholder="e.g. 2020 – 2024"
+                  value={edu.period || ""}
+                  onChange={(e) =>
+                    updateEducation(edu.id, "period", e.target.value)
+                  }
+                />
+              </div>
+
+              {/* Location Field */}
+              <div>
+                <label style={labelStyle}>Location</label>
+                <input
+                  style={styles.input}
+                  placeholder="e.g. Islamabad, Pakistan"
+                  value={edu.location || ""}
+                  onChange={(e) =>
+                    updateEducation(edu.id, "location", e.target.value)
+                  }
+                />
+              </div>
+
+              {/* CGPA / Grade Field */}
+              <div>
+                <label style={labelStyle}>CGPA / Marks / Grade</label>
+                <input
+                  type="text"
+                  style={styles.input}
+                  placeholder="e.g. CGPA: 3.75/4.00 or 88%"
+                  value={edu.grade || ""}
+                  onChange={(e) =>
+                    updateEducation(edu.id, "grade", e.target.value)
+                  }
+                />
+              </div>
             </div>
 
             <button
