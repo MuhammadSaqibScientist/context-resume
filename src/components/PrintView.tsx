@@ -34,6 +34,12 @@ export function PrintView({ data, config, onBack }: Props) {
   const filteredEducation = (data.education || []).filter((edu) =>
     shouldInclude(edu.tags || []),
   );
+  const filteredLanguages = (data.languages || []).filter((item) =>
+    shouldInclude(item.tags || []),
+  );
+  const filteredInterests = (data.interests || []).filter((item) =>
+    shouldInclude(item.tags || []),
+  );
 
   const renderTemplate = () => {
     const props = {
@@ -44,6 +50,8 @@ export function PrintView({ data, config, onBack }: Props) {
       certificates: filteredCertificates,
       skills: filteredSkills,
       education: filteredEducation,
+      languages: filteredLanguages,
+      interests: filteredInterests,
     };
 
     switch (config.selectedTemplate) {

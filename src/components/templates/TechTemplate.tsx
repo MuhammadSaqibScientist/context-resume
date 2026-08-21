@@ -17,6 +17,7 @@ import {
   CertificateItem,
   SkillItem,
   EducationItem,
+  SimpleItem,
 } from "../../types/resume";
 
 interface TemplateProps {
@@ -27,6 +28,8 @@ interface TemplateProps {
   certificates: CertificateItem[];
   skills: SkillItem[];
   education: EducationItem[];
+  languages?: SimpleItem[];
+  interests?: SimpleItem[];
 }
 
 export function TechTemplate({
@@ -37,6 +40,8 @@ export function TechTemplate({
   certificates,
   skills,
   education,
+  languages = [],
+  interests = [],
 }: TemplateProps) {
   let rightColumnCardCount = 0;
   return (
@@ -116,6 +121,36 @@ export function TechTemplate({
                 ))}
               </div>
             )}
+
+            {/* Languages Card */}
+            {languages && languages.length > 0 && (
+              <div style={styles.card}>
+                <div style={styles.sectionHeader}>LANGUAGES</div>
+                {languages.map((lang) => (
+                  <div key={lang.id} style={{ marginBottom: "6px" }}>
+                    <strong style={styles.skillCategory}>{lang.name}</strong>
+                    {lang.details && (
+                      <div style={styles.cardText}>{lang.details}</div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Interests Card */}
+            {interests && interests.length > 0 && (
+              <div style={styles.card}>
+                <div style={styles.sectionHeader}>INTERESTS</div>
+                {interests.map((item) => (
+                  <div key={item.id} style={{ marginBottom: "6px" }}>
+                    <div style={styles.cardText}>• {item.name}</div>
+                    {item.details && (
+                      <div style={styles.skillSubtext}>{item.details}</div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* RIGHT COLUMN */}
@@ -149,7 +184,10 @@ export function TechTemplate({
                         <div style={styles.itemDates}>
                           {edu.period}
                           {edu.grade && (
-                            <span style={styles.gradeBadge}> {edu.grade}</span>
+                            <span style={styles.gradeBadge}>
+                              {" "}
+                              <br /> {edu.grade}
+                            </span>
                           )}
                         </div>
 
@@ -434,9 +472,16 @@ const styles: { [key: string]: React.CSSProperties } = {
     flexShrink: 0,
   },
   itemDates: {
-    fontSize: "0.75rem",
-    color: "#888888",
+    fontSize: "12px",
+    color: "#555555",
+    lineHeight: "14px",
     margin: "2px 0 4px 22px",
+  },
+  gradeBadge: {
+    fontWeight: "500",
+    color: "#2C2C2C",
+    fontSize: "12px",
+    marginLeft: "4px",
   },
   subLabel: {
     fontSize: "0.78rem",
@@ -472,14 +517,5 @@ const styles: { [key: string]: React.CSSProperties } = {
     color: "#666666",
     fontStyle: "italic",
     marginTop: "2px",
-  },
-  gradeBadge: {
-    fontWeight: "600",
-    color: "#2C2C2C",
-    backgroundColor: "#FBEBD8",
-    padding: "3px",
-    borderRadius: "2px",
-    fontSize: "0.72rem",
-    marginLeft: "4px",
   },
 };

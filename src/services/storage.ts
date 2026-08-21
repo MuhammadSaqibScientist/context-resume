@@ -132,6 +132,14 @@ export const initialResumeData: MasterResumeData = {
       tags: ["systems", "c", "linux"],
     },
   ],
+  languages: [
+    { id: "lang-1", name: "English", details: "Professional / Fluent" },
+    { id: "lang-2", name: "Urdu", details: "Native" },
+  ],
+  interests: [
+    { id: "int-1", name: "Systems Security & eBPF" },
+    { id: "int-2", name: "Calisthenics" },
+  ],
 };
 
 export function loadMasterData(): MasterResumeData {

@@ -67,6 +67,13 @@ export interface SkillItem {
   tags: string[];
 }
 
+export interface SimpleItem {
+  id: string;
+  name: string;
+  details?: string;
+  tags?: string[];
+}
+
 export interface MasterResumeData {
   profile: Profile;
   experiences: ExperienceItem[];
@@ -75,6 +82,8 @@ export interface MasterResumeData {
   skills: SkillItem[];
   education: EducationItem[];
   availableTags: string[];
+  languages?: SimpleItem[];
+  interests?: SimpleItem[];
 }
 
 export interface BuildConfiguration {

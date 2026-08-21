@@ -15,7 +15,7 @@ export function App() {
   );
 
   const [buildConfig, setBuildConfig] = useState<BuildConfiguration>({
-    selectedTemplate: "modern",
+    selectedTemplate: "tech",
     selectedImageId: undefined,
     activeTags: [],
     manualIncludedIds: [],

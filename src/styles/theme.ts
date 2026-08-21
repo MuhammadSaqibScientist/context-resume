@@ -7,6 +7,9 @@ export const styles: { [key: string]: React.CSSProperties } = {
     maxWidth: "1200px",
     margin: "0 auto",
     color: "#eceff4",
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: "24px",
   },
   card: {
     backgroundColor: "#3b4252",
@@ -14,6 +17,17 @@ export const styles: { [key: string]: React.CSSProperties } = {
     borderRadius: "8px",
     marginBottom: "16px",
     border: "1px solid #434c5e",
+  },
+  cardHeader: {
+    backgroundColor: "#3b4252",
+    padding: "16px",
+    borderRadius: "8px",
+    marginBottom: "16px",
+    border: "1px solid #434c5e",
+    gridColumn: "1 / -1",
+  },
+  twoColumn: {
+    gridColumn: "1 / -1",
   },
   grid2: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" },
   input: {

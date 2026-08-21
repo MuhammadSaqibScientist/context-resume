@@ -7,6 +7,7 @@ import {
   CertificateItem,
   SkillItem,
   EducationItem,
+  SimpleItem,
 } from "../types/resume";
 import { styles } from "../styles/theme";
 
@@ -145,6 +146,62 @@ export function MasterDataEditor({ data, onSave }: Props) {
     });
   };
 
+  // --- LANGUAGES CRUD ---
+  const addLanguage = () => {
+    const newItem: SimpleItem = {
+      id: `lang-${Date.now()}`,
+      name: "",
+      details: "",
+      tags: [],
+    };
+    updateData({
+      ...formData,
+      languages: [newItem, ...(formData.languages || [])],
+    });
+  };
+
+  const updateLanguage = (id: string, field: keyof SimpleItem, value: any) => {
+    const updated = (formData.languages || []).map((lang) =>
+      lang.id === id ? { ...lang, [field]: value } : lang,
+    );
+    updateData({ ...formData, languages: updated });
+  };
+
+  const deleteLanguage = (id: string) => {
+    updateData({
+      ...formData,
+      languages: (formData.languages || []).filter((lang) => lang.id !== id),
+    });
+  };
+
+  // --- INTERESTS CRUD ---
+  const addInterest = () => {
+    const newItem: SimpleItem = {
+      id: `int-${Date.now()}`,
+      name: "",
+      details: "",
+      tags: [],
+    };
+    updateData({
+      ...formData,
+      interests: [newItem, ...(formData.interests || [])],
+    });
+  };
+
+  const updateInterest = (id: string, field: keyof SimpleItem, value: any) => {
+    const updated = (formData.interests || []).map((int) =>
+      int.id === id ? { ...int, [field]: value } : int,
+    );
+    updateData({ ...formData, interests: updated });
+  };
+
+  const deleteInterest = (id: string) => {
+    updateData({
+      ...formData,
+      interests: (formData.interests || []).filter((int) => int.id !== id),
+    });
+  };
+
   // --- EDUCATION CRUD ---
   const addEducation = () => {
     const newEdu: EducationItem = {
@@ -239,126 +296,9 @@ export function MasterDataEditor({ data, onSave }: Props) {
 
   return (
     <div style={styles.container}>
-      <h2>Page 1: Master Inventory Management</h2>
-      <p style={{ color: "#d8dee9" }}>
-        Full CRUD Studio: Add, update, and manage your profile, photos, work
-        experience, projects, education, certificates, and skills.
-      </p>
-
-      {/* 1. PERSONAL DETAILS & PROFILE PHOTOS */}
-      <section style={styles.card}>
-        <h3>1. Personal Info & Profile Photos</h3>
-        <div style={styles.grid2}>
-          <input
-            style={styles.input}
-            placeholder="Full Name"
-            value={formData.profile.name}
-            onChange={(e) => updateProfile("name", e.target.value)}
-          />
-          <input
-            style={styles.input}
-            placeholder="Title (e.g. Systems & Software Engineer)"
-            value={formData.profile.title}
-            onChange={(e) => updateProfile("title", e.target.value)}
-          />
-          <input
-            style={styles.input}
-            placeholder="Email"
-            value={formData.profile.email}
-            onChange={(e) => updateProfile("email", e.target.value)}
-          />
-          <input
-            style={styles.input}
-            placeholder="Phone"
-            value={formData.profile.phone}
-            onChange={(e) => updateProfile("phone", e.target.value)}
-          />
-          <input
-            style={styles.input}
-            placeholder="Location"
-            value={formData.profile.location}
-            onChange={(e) => updateProfile("location", e.target.value)}
-          />
-          <input
-            style={styles.input}
-            placeholder="GitHub URL"
-            value={formData.profile.github || ""}
-            onChange={(e) => updateProfile("github", e.target.value)}
-          />
-        </div>
-        <textarea
-          style={{
-            ...styles.input,
-            width: "100%",
-            height: "70px",
-            marginTop: "10px",
-          }}
-          placeholder="Summary"
-          value={formData.profile.summary}
-          onChange={(e) => updateProfile("summary", e.target.value)}
-        />
-
-        {/* PROFILE PICTURES INVENTORY */}
-        <div style={{ marginTop: "16px" }}>
-          <h4>
-            Profile Pictures Gallery ({formData.profile.images?.length || 0})
-          </h4>
-          <input
-            type="file"
-            accept="image/*"
-            onChange={handleImageUpload}
-            style={{ color: "#d8dee9", marginBottom: "12px" }}
-          />
-          <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
-            {formData.profile.images?.map((img) => (
-              <div
-                key={img.id}
-                style={{ textAlign: "center", position: "relative" }}
-              >
-                <img
-                  src={img.url}
-                  alt={img.label}
-                  style={{
-                    width: "70px",
-                    height: "70px",
-                    borderRadius: "50%",
-                    objectFit: "cover",
-                    border: "2px solid #88c0d0",
-                  }}
-                />
-                <div
-                  style={{
-                    fontSize: "0.7rem",
-                    color: "#d8dee9",
-                    marginTop: "4px",
-                  }}
-                >
-                  {img.label}
-                </div>
-                <button
-                  onClick={() => removeImage(img.id)}
-                  style={{
-                    backgroundColor: "#bf616a",
-                    color: "#fff",
-                    border: "none",
-                    borderRadius: "4px",
-                    padding: "2px 6px",
-                    fontSize: "0.65rem",
-                    cursor: "pointer",
-                    marginTop: "4px",
-                  }}
-                >
-                  Delete
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 2. GLOBAL TAXONOMY TAGS */}
-      <section style={styles.card}>
-        <h3>2. Global Taxonomy Tags</h3>
+      {/* GLOBAL TAXONOMY TAGS */}
+      <section style={styles.cardHeader}>
+        <h3>Global Taxonomy Tags</h3>
         <div style={{ display: "flex", gap: "8px", marginBottom: "12px" }}>
           <input
             style={styles.input}
@@ -377,262 +317,171 @@ export function MasterDataEditor({ data, onSave }: Props) {
               <button
                 onClick={() => removeGlobalTag(tag)}
                 style={{
-                  background: "none",
+                  background: "#00000050",
                   border: "none",
-                  color: "#bf616a",
+                  color: "#bf313a",
                   marginLeft: "6px",
                   cursor: "pointer",
                   fontWeight: "bold",
+                  padding: "6px 12px",
+                  borderRadius: "4px",
                 }}
               >
-                ×
+                X
               </button>
             </span>
           ))}
         </div>
       </section>
 
-      {/* 3. WORK EXPERIENCE */}
+      {/* 1. PERSONAL INFO & PROFILE PHOTOS */}
       <section style={styles.card}>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}
-        >
-          <h3>3. Work Experience ({formData.experiences.length})</h3>
-          <button
-            style={{
-              ...styles.btn,
-              backgroundColor: "#a3be8c",
-              color: "#2e3440",
-            }}
-            onClick={addExperience}
-          >
-            + Add Experience
-          </button>
-        </div>
-        {formData.experiences.map((exp) => (
-          <div key={exp.id} style={itemCardStyle}>
-            <div style={styles.grid2}>
+        <h3>1. Personal Info & Profile Photos</h3>
+
+        <div style={itemCardStyle}>
+          <div style={styles.grid2}>
+            {/* Full Name */}
+            <div>
+              <label style={labelStyle}>Full Name</label>
               <input
                 style={styles.input}
-                placeholder="Role"
-                value={exp.role}
-                onChange={(e) =>
-                  updateExperience(exp.id, "role", e.target.value)
-                }
-              />
-              <input
-                style={styles.input}
-                placeholder="Company"
-                value={exp.company}
-                onChange={(e) =>
-                  updateExperience(exp.id, "company", e.target.value)
-                }
-              />
-              <input
-                style={styles.input}
-                placeholder="Period (e.g. 2022 - Present)"
-                value={exp.period}
-                onChange={(e) =>
-                  updateExperience(exp.id, "period", e.target.value)
-                }
-              />
-              <input
-                style={styles.input}
-                placeholder="Location"
-                value={exp.location}
-                onChange={(e) =>
-                  updateExperience(exp.id, "location", e.target.value)
-                }
+                placeholder="e.g. John Doe"
+                value={formData.profile?.name || ""}
+                onChange={(e) => updateProfile("name", e.target.value)}
               />
             </div>
 
-            {/* Achievements / Bullets */}
-            <div style={{ marginTop: "10px" }}>
-              <label style={labelStyle}>
-                Bullet Achievements (One per line):
-              </label>
-              <textarea
-                style={{
-                  ...styles.input,
-                  width: "100%",
-                  height: "80px",
-                  marginTop: "4px",
-                }}
-                value={exp.achievements.join("\n")}
-                onChange={(e) =>
-                  updateExperience(
-                    exp.id,
-                    "achievements",
-                    e.target.value.split("\n"),
-                  )
-                }
+            {/* Professional Title */}
+            <div>
+              <label style={labelStyle}>Professional Title</label>
+              <input
+                style={styles.input}
+                placeholder="e.g. Systems & Software Engineer"
+                value={formData.profile?.title || ""}
+                onChange={(e) => updateProfile("title", e.target.value)}
               />
             </div>
 
-            {/* Tags Selection */}
-            <div style={{ marginTop: "8px" }}>
-              <label style={labelStyle}>Attach Taxonomy Tags:</label>
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: "6px",
-                  marginTop: "4px",
-                }}
-              >
-                {formData.availableTags.map((tag) => {
-                  const active = exp.tags.includes(tag);
-                  return (
-                    <button
-                      key={tag}
-                      onClick={() =>
-                        updateExperience(
-                          exp.id,
-                          "tags",
-                          toggleItemTag(exp.tags, tag),
-                        )
-                      }
-                      style={{
-                        ...styles.tagChip,
-                        backgroundColor: active ? "#88c0d0" : "#2e3440",
-                        color: active ? "#2e3440" : "#d8dee9",
-                      }}
-                    >
-                      #{tag}
-                    </button>
-                  );
-                })}
-              </div>
+            {/* Email */}
+            <div>
+              <label style={labelStyle}>Email</label>
+              <input
+                style={styles.input}
+                placeholder="e.g. john@example.com"
+                value={formData.profile?.email || ""}
+                onChange={(e) => updateProfile("email", e.target.value)}
+              />
             </div>
 
-            <button
-              style={{ ...deleteBtnStyle, marginTop: "12px" }}
-              onClick={() => deleteExperience(exp.id)}
-            >
-              Delete Experience
-            </button>
+            {/* Phone */}
+            <div>
+              <label style={labelStyle}>Phone</label>
+              <input
+                style={styles.input}
+                placeholder="e.g. +1 234 567 890"
+                value={formData.profile?.phone || ""}
+                onChange={(e) => updateProfile("phone", e.target.value)}
+              />
+            </div>
+
+            {/* Location */}
+            <div>
+              <label style={labelStyle}>Location</label>
+              <input
+                style={styles.input}
+                placeholder="e.g. San Francisco, CA"
+                value={formData.profile?.location || ""}
+                onChange={(e) => updateProfile("location", e.target.value)}
+              />
+            </div>
+
+            {/* GitHub URL */}
+            <div>
+              <label style={labelStyle}>GitHub URL</label>
+              <input
+                style={styles.input}
+                placeholder="e.g. https://github.com/username"
+                value={formData.profile?.github || ""}
+                onChange={(e) => updateProfile("github", e.target.value)}
+              />
+            </div>
           </div>
-        ))}
-      </section>
 
-      {/* 4. PROJECTS */}
-      <section style={styles.card}>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}
-        >
-          <h3>4. Projects ({formData.projects.length})</h3>
-          <button
-            style={{
-              ...styles.btn,
-              backgroundColor: "#a3be8c",
-              color: "#2e3440",
-            }}
-            onClick={addProject}
-          >
-            + Add Project
-          </button>
-        </div>
-        {formData.projects.map((proj) => (
-          <div key={proj.id} style={itemCardStyle}>
-            <div style={styles.grid2}>
-              <input
-                style={styles.input}
-                placeholder="Project Title"
-                value={proj.title}
-                onChange={(e) =>
-                  updateProject(proj.id, "title", e.target.value)
-                }
-              />
-              <input
-                style={styles.input}
-                placeholder="Category (e.g. Systems Research, Web App)"
-                value={proj.category}
-                onChange={(e) =>
-                  updateProject(proj.id, "category", e.target.value)
-                }
-              />
-            </div>
+          {/* Summary Field */}
+          <div style={{ marginTop: "8px" }}>
+            <label style={labelStyle}>Professional Summary</label>
             <textarea
               style={{
                 ...styles.input,
-                width: "100%",
-                height: "60px",
-                marginTop: "8px",
+                width: "calc(100% - 28px)",
+                height: "70px",
               }}
-              placeholder="Description"
-              value={proj.description}
-              onChange={(e) =>
-                updateProject(proj.id, "description", e.target.value)
-              }
+              placeholder="Brief professional summary..."
+              value={formData.profile?.summary || ""}
+              onChange={(e) => updateProfile("summary", e.target.value)}
             />
-            <input
-              style={{ ...styles.input, width: "100%", marginTop: "8px" }}
-              placeholder="Tech Stack (comma separated, e.g. C, Linux, React)"
-              value={proj.techStack.join(", ")}
-              onChange={(e) =>
-                updateProject(
-                  proj.id,
-                  "techStack",
-                  e.target.value.split(",").map((s) => s.trim()),
-                )
-              }
-            />
-
-            {/* Tags Selection */}
-            <div style={{ marginTop: "8px" }}>
-              <label style={labelStyle}>Attach Taxonomy Tags:</label>
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: "6px",
-                  marginTop: "4px",
-                }}
-              >
-                {formData.availableTags.map((tag) => {
-                  const active = proj.tags.includes(tag);
-                  return (
-                    <button
-                      key={tag}
-                      onClick={() =>
-                        updateProject(
-                          proj.id,
-                          "tags",
-                          toggleItemTag(proj.tags, tag),
-                        )
-                      }
-                      style={{
-                        ...styles.tagChip,
-                        backgroundColor: active ? "#88c0d0" : "#2e3440",
-                        color: active ? "#2e3440" : "#d8dee9",
-                      }}
-                    >
-                      #{tag}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <button
-              style={{ ...deleteBtnStyle, marginTop: "12px" }}
-              onClick={() => deleteProject(proj.id)}
-            >
-              Delete Project
-            </button>
           </div>
-        ))}
+
+          {/* PROFILE PICTURES INVENTORY */}
+          <div style={{ marginTop: "16px" }}>
+            <label style={labelStyle}>
+              Profile Pictures Gallery (
+              {(formData.profile?.images || []).length})
+            </label>
+            <input
+              type="file"
+              accept="image/*"
+              onChange={handleImageUpload}
+              style={{
+                color: "#d8dee9",
+                marginTop: "4px",
+                marginBottom: "12px",
+                display: "block",
+              }}
+            />
+            <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
+              {(formData.profile?.images || []).map((img) => (
+                <div
+                  key={img.id}
+                  style={{ textAlign: "center", position: "relative" }}
+                >
+                  <img
+                    src={img.url}
+                    alt={img.label}
+                    style={{
+                      width: "70px",
+                      height: "70px",
+                      borderRadius: "50%",
+                      objectFit: "cover",
+                      border: "2px solid #88c0d0",
+                    }}
+                  />
+                  <div
+                    style={{
+                      fontSize: "0.7rem",
+                      color: "#d8dee9",
+                      marginTop: "4px",
+                    }}
+                  >
+                    {img.label}
+                  </div>
+                  <button
+                    onClick={() => removeImage(img.id)}
+                    style={{
+                      ...deleteBtnStyle,
+                      marginTop: "4px",
+                    }}
+                  >
+                    Delete
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </section>
 
-      {/* 5. EDUCATION */}
+      {/* 2. EDUCATION */}
       <section style={styles.card}>
         <div
           style={{
@@ -642,7 +491,7 @@ export function MasterDataEditor({ data, onSave }: Props) {
             marginBottom: "12px",
           }}
         >
-          <h3>5. Education ({(formData.education || []).length})</h3>
+          <h3>2. Education ({(formData.education || []).length})</h3>
           <button
             style={{
               ...styles.btn,
@@ -723,6 +572,22 @@ export function MasterDataEditor({ data, onSave }: Props) {
                   }
                 />
               </div>
+              {/* Details Field  */}
+              <div>
+                <label style={labelStyle}>Details / Key Modules</label>
+                <textarea
+                  style={{
+                    ...styles.input,
+                    width: "calc(100% - 28px)",
+                    height: "60px",
+                  }}
+                  placeholder="e.g. Specialized in Distributed Systems, Data Structures, Algorithms..."
+                  value={edu.details || ""}
+                  onChange={(e) =>
+                    updateEducation(edu.id, "details", e.target.value)
+                  }
+                />
+              </div>
             </div>
 
             <button
@@ -734,17 +599,298 @@ export function MasterDataEditor({ data, onSave }: Props) {
           </div>
         ))}
       </section>
-
-      {/* 6. CERTIFICATES */}
+      {/* 3. WORK EXPERIENCE */}
       <section style={styles.card}>
         <div
           style={{
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
+            marginBottom: "12px",
           }}
         >
-          <h3>6. Certificates ({formData.certificates.length})</h3>
+          <h3>3. Work Experience ({(formData.experiences || []).length})</h3>
+          <button
+            style={{
+              ...styles.btn,
+              backgroundColor: "#a3be8c",
+              color: "#2e3440",
+            }}
+            onClick={addExperience}
+          >
+            + Add Experience
+          </button>
+        </div>
+
+        {(formData.experiences || []).map((exp) => (
+          <div key={exp.id} style={itemCardStyle}>
+            <div style={styles.grid2}>
+              {/* Role Field */}
+              <div>
+                <label style={labelStyle}>Role / Position</label>
+                <input
+                  style={styles.input}
+                  placeholder="e.g. Senior Software Engineer"
+                  value={exp.role || ""}
+                  onChange={(e) =>
+                    updateExperience(exp.id, "role", e.target.value)
+                  }
+                />
+              </div>
+
+              {/* Company Field */}
+              <div>
+                <label style={labelStyle}>Company</label>
+                <input
+                  style={styles.input}
+                  placeholder="e.g. Acme Corp"
+                  value={exp.company || ""}
+                  onChange={(e) =>
+                    updateExperience(exp.id, "company", e.target.value)
+                  }
+                />
+              </div>
+
+              {/* Period Field */}
+              <div>
+                <label style={labelStyle}>Period / Dates</label>
+                <input
+                  style={styles.input}
+                  placeholder="e.g. 2022 - Present"
+                  value={exp.period || ""}
+                  onChange={(e) =>
+                    updateExperience(exp.id, "period", e.target.value)
+                  }
+                />
+              </div>
+
+              {/* Location Field */}
+              <div>
+                <label style={labelStyle}>Location</label>
+                <input
+                  style={styles.input}
+                  placeholder="e.g. San Francisco, CA / Remote"
+                  value={exp.location || ""}
+                  onChange={(e) =>
+                    updateExperience(exp.id, "location", e.target.value)
+                  }
+                />
+              </div>
+            </div>
+
+            {/* Achievements / Bullets */}
+            <div style={{ marginTop: "8px" }}>
+              <label style={labelStyle}>
+                Bullet Achievements (One per line)
+              </label>
+              <textarea
+                style={{
+                  ...styles.input,
+                  width: "calc(100% - 28px)",
+                  height: "80px",
+                }}
+                placeholder="Key achievement or responsibility..."
+                value={(exp.achievements || []).join("\n")}
+                onChange={(e) =>
+                  updateExperience(
+                    exp.id,
+                    "achievements",
+                    e.target.value.split("\n"),
+                  )
+                }
+              />
+            </div>
+
+            {/* Tags Selection */}
+            <div style={{ marginTop: "8px" }}>
+              <label style={labelStyle}>Attach Taxonomy Tags:</label>
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: "6px",
+                  marginTop: "4px",
+                }}
+              >
+                {(formData.availableTags || []).map((tag) => {
+                  const active = (exp.tags || []).includes(tag);
+                  return (
+                    <button
+                      key={tag}
+                      onClick={() =>
+                        updateExperience(
+                          exp.id,
+                          "tags",
+                          toggleItemTag(exp.tags || [], tag),
+                        )
+                      }
+                      style={{
+                        ...styles.tagChip,
+                        backgroundColor: active ? "#88c0d0" : "#2e3440",
+                        color: active ? "#2e3440" : "#d8dee9",
+                      }}
+                    >
+                      #{tag}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <button
+              style={{ ...deleteBtnStyle, marginTop: "12px" }}
+              onClick={() => deleteExperience(exp.id)}
+            >
+              Delete Experience
+            </button>
+          </div>
+        ))}
+      </section>
+
+      {/* 4. PROJECTS */}
+      <section style={styles.card}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "12px",
+          }}
+        >
+          <h3>4. Projects ({(formData.projects || []).length})</h3>
+          <button
+            style={{
+              ...styles.btn,
+              backgroundColor: "#a3be8c",
+              color: "#2e3440",
+            }}
+            onClick={addProject}
+          >
+            + Add Project
+          </button>
+        </div>
+
+        {(formData.projects || []).map((proj) => (
+          <div key={proj.id} style={itemCardStyle}>
+            <div style={styles.grid2}>
+              {/* Project Title Field */}
+              <div>
+                <label style={labelStyle}>Project Title</label>
+                <input
+                  style={styles.input}
+                  placeholder="Project Title"
+                  value={proj.title}
+                  onChange={(e) =>
+                    updateProject(proj.id, "title", e.target.value)
+                  }
+                />
+              </div>
+
+              {/* Category Field */}
+              <div>
+                <label style={labelStyle}>Category</label>
+                <input
+                  style={styles.input}
+                  placeholder="Category (e.g. Systems Research, Web App)"
+                  value={proj.category}
+                  onChange={(e) =>
+                    updateProject(proj.id, "category", e.target.value)
+                  }
+                />
+              </div>
+            </div>
+
+            {/* Description Field */}
+            <div style={{ marginTop: "8px" }}>
+              <label style={labelStyle}>Description</label>
+              <textarea
+                style={{
+                  ...styles.input,
+                  width: "calc(100% - 28px)",
+                  height: "60px",
+                }}
+                placeholder="Description"
+                value={proj.description}
+                onChange={(e) =>
+                  updateProject(proj.id, "description", e.target.value)
+                }
+              />
+            </div>
+
+            {/* Tech Stack Field */}
+            <div style={{ marginTop: "8px" }}>
+              <label style={labelStyle}>Tech Stack</label>
+              <input
+                style={{ ...styles.input, width: "calc(100% - 28px)" }}
+                placeholder="Tech Stack (comma separated, e.g. C, Linux, React)"
+                value={proj.techStack.join(", ")}
+                onChange={(e) =>
+                  updateProject(
+                    proj.id,
+                    "techStack",
+                    e.target.value.split(",").map((s) => s.trim()),
+                  )
+                }
+              />
+            </div>
+
+            {/* Tags Selection */}
+            <div style={{ marginTop: "8px" }}>
+              <label style={labelStyle}>Attach Taxonomy Tags:</label>
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: "6px",
+                  marginTop: "4px",
+                }}
+              >
+                {formData.availableTags.map((tag) => {
+                  const active = proj.tags.includes(tag);
+                  return (
+                    <button
+                      key={tag}
+                      onClick={() =>
+                        updateProject(
+                          proj.id,
+                          "tags",
+                          toggleItemTag(proj.tags, tag),
+                        )
+                      }
+                      style={{
+                        ...styles.tagChip,
+                        backgroundColor: active ? "#88c0d0" : "#2e3440",
+                        color: active ? "#2e3440" : "#d8dee9",
+                      }}
+                    >
+                      #{tag}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <button
+              style={{ ...deleteBtnStyle, marginTop: "12px" }}
+              onClick={() => deleteProject(proj.id)}
+            >
+              Delete Project
+            </button>
+          </div>
+        ))}
+      </section>
+
+      {/* 5. CERTIFICATES */}
+      <section style={styles.card}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "12px",
+          }}
+        >
+          <h3>5. Certificates ({(formData.certificates || []).length})</h3>
           <button
             style={{
               ...styles.btn,
@@ -756,33 +902,84 @@ export function MasterDataEditor({ data, onSave }: Props) {
             + Add Certificate
           </button>
         </div>
-        {formData.certificates.map((cert) => (
+
+        {(formData.certificates || []).map((cert) => (
           <div key={cert.id} style={itemCardStyle}>
             <div style={styles.grid2}>
-              <input
-                style={styles.input}
-                placeholder="Certificate Title"
-                value={cert.title}
-                onChange={(e) =>
-                  updateCertificate(cert.id, "title", e.target.value)
-                }
-              />
-              <input
-                style={styles.input}
-                placeholder="Issuer"
-                value={cert.issuer}
-                onChange={(e) =>
-                  updateCertificate(cert.id, "issuer", e.target.value)
-                }
-              />
-              <input
-                style={styles.input}
-                placeholder="Date / Year"
-                value={cert.date}
-                onChange={(e) =>
-                  updateCertificate(cert.id, "date", e.target.value)
-                }
-              />
+              {/* Certificate Title Field */}
+              <div>
+                <label style={labelStyle}>Certificate Title</label>
+                <input
+                  style={styles.input}
+                  placeholder="e.g. AWS Certified Solutions Architect"
+                  value={cert.title || ""}
+                  onChange={(e) =>
+                    updateCertificate(cert.id, "title", e.target.value)
+                  }
+                />
+              </div>
+
+              {/* Issuer Field */}
+              <div>
+                <label style={labelStyle}>Issuer</label>
+                <input
+                  style={styles.input}
+                  placeholder="e.g. Amazon Web Services / Coursera"
+                  value={cert.issuer || ""}
+                  onChange={(e) =>
+                    updateCertificate(cert.id, "issuer", e.target.value)
+                  }
+                />
+              </div>
+
+              {/* Date / Year Field */}
+              <div>
+                <label style={labelStyle}>Date / Year</label>
+                <input
+                  style={styles.input}
+                  placeholder="e.g. 2023 / Issued Nov 2023"
+                  value={cert.date || ""}
+                  onChange={(e) =>
+                    updateCertificate(cert.id, "date", e.target.value)
+                  }
+                />
+              </div>
+            </div>
+
+            {/* Tags Selection */}
+            <div style={{ marginTop: "8px" }}>
+              <label style={labelStyle}>Attach Taxonomy Tags:</label>
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: "6px",
+                  marginTop: "4px",
+                }}
+              >
+                {(formData.availableTags || []).map((tag) => {
+                  const active = (cert.tags || []).includes(tag);
+                  return (
+                    <button
+                      key={tag}
+                      onClick={() =>
+                        updateCertificate(
+                          cert.id,
+                          "tags",
+                          toggleItemTag(cert.tags || [], tag),
+                        )
+                      }
+                      style={{
+                        ...styles.tagChip,
+                        backgroundColor: active ? "#88c0d0" : "#2e3440",
+                        color: active ? "#2e3440" : "#d8dee9",
+                      }}
+                    >
+                      #{tag}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <button
@@ -794,17 +991,17 @@ export function MasterDataEditor({ data, onSave }: Props) {
           </div>
         ))}
       </section>
-
-      {/* 7. SKILLS */}
+      {/* 6. SKILLS */}
       <section style={styles.card}>
         <div
           style={{
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
+            marginBottom: "12px",
           }}
         >
-          <h3>7. Skills ({formData.skills.length})</h3>
+          <h3>6. Skills ({(formData.skills || []).length})</h3>
           <button
             style={{
               ...styles.btn,
@@ -816,34 +1013,208 @@ export function MasterDataEditor({ data, onSave }: Props) {
             + Add Skill
           </button>
         </div>
-        {formData.skills.map((sk) => (
+
+        {(formData.skills || []).map((sk) => (
           <div key={sk.id} style={itemCardStyle}>
             <div style={styles.grid2}>
+              {/* Category Field */}
+              <div>
+                <label style={labelStyle}>Category</label>
+                <input
+                  style={styles.input}
+                  placeholder="e.g. Frontend, Systems, DevOps"
+                  value={sk.category || ""}
+                  onChange={(e) =>
+                    updateSkill(sk.id, "category", e.target.value)
+                  }
+                />
+              </div>
+
+              {/* Skill Name Field */}
+              <div>
+                <label style={labelStyle}>Skill Name</label>
+                <input
+                  style={styles.input}
+                  placeholder="e.g. React, C++, Docker"
+                  value={sk.name || ""}
+                  onChange={(e) => updateSkill(sk.id, "name", e.target.value)}
+                />
+              </div>
+            </div>
+
+            {/* Details Field */}
+            <div style={{ marginTop: "8px" }}>
+              <label style={labelStyle}>Details / Sub-skills</label>
               <input
-                style={styles.input}
-                placeholder="Category (e.g. Frontend, Systems)"
-                value={sk.category}
-                onChange={(e) => updateSkill(sk.id, "category", e.target.value)}
-              />
-              <input
-                style={styles.input}
-                placeholder="Skill Name"
-                value={sk.name}
-                onChange={(e) => updateSkill(sk.id, "name", e.target.value)}
+                style={{ ...styles.input, width: "calc(100% - 28px)" }}
+                placeholder="e.g. Memory alignment, REST APIs, Redux Toolkit"
+                value={sk.details || ""}
+                onChange={(e) => updateSkill(sk.id, "details", e.target.value)}
               />
             </div>
-            <input
-              style={{ ...styles.input, width: "100%", marginTop: "8px" }}
-              placeholder="Details / Frameworks (e.g. Memory alignment, REST APIs)"
-              value={sk.details || ""}
-              onChange={(e) => updateSkill(sk.id, "details", e.target.value)}
-            />
+
+            {/* Tags Selection */}
+            <div style={{ marginTop: "8px" }}>
+              <label style={labelStyle}>Attach Taxonomy Tags:</label>
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: "6px",
+                  marginTop: "4px",
+                }}
+              >
+                {(formData.availableTags || []).map((tag) => {
+                  const active = (sk.tags || []).includes(tag);
+                  return (
+                    <button
+                      key={tag}
+                      onClick={() =>
+                        updateSkill(
+                          sk.id,
+                          "tags",
+                          toggleItemTag(sk.tags || [], tag),
+                        )
+                      }
+                      style={{
+                        ...styles.tagChip,
+                        backgroundColor: active ? "#88c0d0" : "#2e3440",
+                        color: active ? "#2e3440" : "#d8dee9",
+                      }}
+                    >
+                      #{tag}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
             <button
               style={{ ...deleteBtnStyle, marginTop: "12px" }}
               onClick={() => deleteSkill(sk.id)}
             >
               Delete Skill
+            </button>
+          </div>
+        ))}
+      </section>
+
+      {/* 7. INTERESTS */}
+      <section style={styles.card}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "12px",
+          }}
+        >
+          <h3>7. Interests ({(formData.interests || []).length})</h3>
+          <button
+            style={{
+              ...styles.btn,
+              backgroundColor: "#a3be8c",
+              color: "#2e3440",
+            }}
+            onClick={addInterest}
+          >
+            + Add Interest
+          </button>
+        </div>
+
+        {(formData.interests || []).map((int) => (
+          <div key={int.id} style={itemCardStyle}>
+            <div style={styles.grid2}>
+              <div>
+                <label style={labelStyle}>Interest / Hobby</label>
+                <input
+                  style={styles.input}
+                  placeholder="e.g. Linux Kernel Dev / Calisthenics"
+                  value={int.name || ""}
+                  onChange={(e) =>
+                    updateInterest(int.id, "name", e.target.value)
+                  }
+                />
+              </div>
+
+              <div>
+                <label style={labelStyle}>Additional Detail (Optional)</label>
+                <input
+                  style={styles.input}
+                  placeholder="e.g. eBPF, Planche & Lever progressions"
+                  value={int.details || ""}
+                  onChange={(e) =>
+                    updateInterest(int.id, "details", e.target.value)
+                  }
+                />
+              </div>
+            </div>
+
+            <button
+              style={{ ...deleteBtnStyle, marginTop: "12px" }}
+              onClick={() => deleteInterest(int.id)}
+            >
+              Delete Interest
+            </button>
+          </div>
+        ))}
+      </section>
+      {/* 8. LANGUAGES */}
+      <section style={styles.card}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "12px",
+          }}
+        >
+          <h3>8. Languages ({(formData.languages || []).length})</h3>
+          <button
+            style={{
+              ...styles.btn,
+              backgroundColor: "#a3be8c",
+              color: "#2e3440",
+            }}
+            onClick={addLanguage}
+          >
+            + Add Language
+          </button>
+        </div>
+
+        {(formData.languages || []).map((lang) => (
+          <div key={lang.id} style={itemCardStyle}>
+            <div style={styles.grid2}>
+              <div>
+                <label style={labelStyle}>Language</label>
+                <input
+                  style={styles.input}
+                  placeholder="e.g. English / Urdu"
+                  value={lang.name || ""}
+                  onChange={(e) =>
+                    updateLanguage(lang.id, "name", e.target.value)
+                  }
+                />
+              </div>
+
+              <div>
+                <label style={labelStyle}>Proficiency / Level</label>
+                <input
+                  style={styles.input}
+                  placeholder="e.g. Native / Professional Working"
+                  value={lang.details || ""}
+                  onChange={(e) =>
+                    updateLanguage(lang.id, "details", e.target.value)
+                  }
+                />
+              </div>
+            </div>
+
+            <button
+              style={{ ...deleteBtnStyle, marginTop: "12px" }}
+              onClick={() => deleteLanguage(lang.id)}
+            >
+              Delete Language
             </button>
           </div>
         ))}
@@ -868,11 +1239,11 @@ const labelStyle: React.CSSProperties = {
 };
 
 const deleteBtnStyle: React.CSSProperties = {
-  backgroundColor: "#bf616a",
+  backgroundColor: "#bf313a",
   color: "#fff",
   border: "none",
   padding: "4px 10px",
-  borderRadius: "4px",
+  borderRadius: "3px",
   fontSize: "0.75rem",
   cursor: "pointer",
 };
