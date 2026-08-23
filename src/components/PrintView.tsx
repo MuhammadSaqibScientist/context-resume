@@ -21,6 +21,7 @@ export function PrintView({ data, config, onBack }: Props) {
     return tags.some((t) => config.activeTags.includes(t));
   };
 
+  // Tag-dependent sections
   const filteredExperiences = data.experiences.filter((exp) =>
     shouldInclude(exp.tags),
   );
@@ -31,15 +32,11 @@ export function PrintView({ data, config, onBack }: Props) {
     shouldInclude(cert.tags),
   );
   const filteredSkills = data.skills.filter((sk) => shouldInclude(sk.tags));
-  const filteredEducation = (data.education || []).filter((edu) =>
-    shouldInclude(edu.tags || []),
-  );
-  const filteredLanguages = (data.languages || []).filter((item) =>
-    shouldInclude(item.tags || []),
-  );
-  const filteredInterests = (data.interests || []).filter((item) =>
-    shouldInclude(item.tags || []),
-  );
+
+  // MANDATORY SECTIONS: Always bypass tag filtering
+  const filteredEducation = data.education || [];
+  const filteredLanguages = data.languages || [];
+  const filteredInterests = data.interests || [];
 
   const renderTemplate = () => {
     const props = {

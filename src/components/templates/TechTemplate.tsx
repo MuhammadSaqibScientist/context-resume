@@ -9,6 +9,7 @@ import {
   Briefcase,
   Code,
   Award,
+  Linkedin,
 } from "lucide-react";
 import {
   Profile,
@@ -44,236 +45,309 @@ export function TechTemplate({
   interests = [],
 }: TemplateProps) {
   let rightColumnCardCount = 0;
+
+  // 1. Ensures the href is always a full, valid HTTPS URL
+  const getFullUrl = (url: string, platform: "linkedin" | "github") => {
+    let cleanUrl = url.trim();
+    if (platform === "linkedin") {
+      if (!cleanUrl.includes("linkedin.com")) {
+        cleanUrl = `linkedin.com/${cleanUrl.replace(/^\/+/, "")}`;
+      }
+    } else if (platform === "github") {
+      if (!cleanUrl.includes("github.com")) {
+        cleanUrl = `github.com/${cleanUrl.replace(/^\/+/, "")}`;
+      }
+    }
+    return cleanUrl.startsWith("http") ? cleanUrl : `https://${cleanUrl}`;
+  };
+
+  // 2. Extracts clean display text for the resume template
+  const formatUrlDisplay = (url: string) => {
+    return url
+      .replace(/^https?:\/\/(www\.)?/, "") // Removes https:// and www.
+      .replace(/\/$/, ""); // Removes trailing slash
+  };
   return (
-    <div style={styles.page}>
-      {/* BACKGROUND DECORATION LAYER */}
-      <div style={styles.backgroundDesign}>
-        {/* You can stack as many decorative shape divs inside here as you want */}
-        <div style={styles.bgShapeTopRight} />
-        <div style={styles.bgShapeBottomLeft} />
-      </div>
-      {/* FOREGROUND CONTENT LAYER */}
-      <div style={styles.contentLayer}>
-        {/* TWO COLUMN GRID CONTENT */}
-        <div style={styles.contentGrid}>
-          {/* LEFT COLUMN */}
-          <div style={styles.leftColumn}>
-            {/* image */}
-            <div style={styles.avatarWrapper}>
-              {photoUrl ? (
-                <img
-                  src={photoUrl}
-                  alt={profile.name}
-                  style={styles.avatarImage}
-                />
-              ) : (
-                <div style={styles.avatarPlaceholder}>
-                  {profile.name.charAt(0)}
+    <div style={styles.documentRoot}>
+      {/* ==================== PAGE 1 ==================== */}
+      <div style={styles.page}>
+        {/* BACKGROUND DECORATION LAYER */}
+        <div style={styles.backgroundDesign}>
+          <div style={styles.bgShapeTopRight} />
+          <div style={styles.bgShapeBottomLeft} />
+        </div>
+
+        {/* FOREGROUND CONTENT LAYER */}
+        <div style={styles.contentLayer}>
+          <div style={styles.contentGrid}>
+            {/* PAGE 1: LEFT COLUMN */}
+            <div style={styles.leftColumn}>
+              {/* Image */}
+              <div style={styles.avatarWrapper}>
+                {photoUrl ? (
+                  <img
+                    src={photoUrl}
+                    alt={profile.name}
+                    style={styles.avatarImage}
+                  />
+                ) : (
+                  <div style={styles.avatarPlaceholder}>
+                    {profile.name.charAt(0)}
+                  </div>
+                )}
+              </div>
+
+              {/* Contact Details Card */}
+              <div style={styles.Negativecard}>
+                <ul style={styles.contactList}>
+                  <li style={styles.contactItem}>
+                    <Mail size={15} style={styles.contactIcon} />
+                    <span>{profile.email}</span>
+                  </li>
+                  <li style={styles.contactItem}>
+                    <Phone size={15} style={styles.contactIcon} />
+                    <span>{profile.phone}</span>
+                  </li>
+                  <li style={styles.contactItem}>
+                    <MapPin size={15} style={styles.contactIcon} />
+                    <span>{profile.location}</span>
+                  </li>
+
+                  {/* GitHub Clickable Link */}
+                  {profile.github && (
+                    <li style={styles.contactItem}>
+                      <Globe size={15} style={styles.contactIcon} />
+                      <a
+                        href={getFullUrl(profile.github, "github")}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ color: "inherit", textDecoration: "none" }}
+                      >
+                        {formatUrlDisplay(getFullUrl(profile.github, "github"))}
+                      </a>
+                    </li>
+                  )}
+
+                  {/* LinkedIn Clickable Link */}
+                  {profile.linkedin && (
+                    <li style={styles.contactItem}>
+                      <Linkedin size={15} style={styles.contactIcon} />
+                      <a
+                        href={getFullUrl(profile.linkedin, "linkedin")}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ color: "inherit", textDecoration: "none" }}
+                      >
+                        {formatUrlDisplay(profile.linkedin)}
+                      </a>
+                    </li>
+                  )}
+                </ul>
+              </div>
+
+              {/* Summary / Objective */}
+              {profile.summary && (
+                <div style={styles.card}>
+                  <div style={styles.sectionHeader}>OBJECTIVE</div>
+                  <p style={styles.cardText}>{profile.summary}</p>
+                </div>
+              )}
+
+              {/* Skills Card */}
+              {skills.length > 0 && (
+                <div style={styles.card}>
+                  <div style={styles.sectionHeader}>SKILLS</div>
+                  {skills.map((skill) => (
+                    <div key={skill.id} style={styles.skillBlock}>
+                      <strong style={styles.skillCategory}>
+                        {skill.category}
+                      </strong>
+                      <div style={styles.cardText}>- {skill.name}</div>
+                      {skill.details && (
+                        <div style={styles.skillSubtext}>{skill.details}</div>
+                      )}
+                    </div>
+                  ))}
                 </div>
               )}
             </div>
-            {/* Contact Details Card */}
-            <div style={styles.Negativecard}>
-              <ul style={styles.contactList}>
-                <li style={styles.contactItem}>
-                  <Mail size={15} style={styles.contactIcon} />
-                  <span>{profile.email}</span>
-                </li>
-                <li style={styles.contactItem}>
-                  <Phone size={15} style={styles.contactIcon} />
-                  <span>{profile.phone}</span>
-                </li>
-                <li style={styles.contactItem}>
-                  <MapPin size={15} style={styles.contactIcon} />
-                  <span>{profile.location}</span>
-                </li>
-                {profile.github && (
-                  <li style={styles.contactItem}>
-                    <Globe size={15} style={styles.contactIcon} />
-                    <span>{profile.github}</span>
-                  </li>
-                )}
-              </ul>
-            </div>
 
-            {/* Summary / Objective */}
-            {profile.summary && (
-              <div style={styles.card}>
-                <div style={styles.sectionHeader}>OBJECTIVE</div>
-                <p style={styles.cardText}>{profile.summary}</p>
+            {/* PAGE 1: RIGHT COLUMN */}
+            <div style={styles.rightColumn}>
+              {/* Name & Title */}
+              <div style={styles.headerTextGroup}>
+                <h1 style={styles.nameHeader}>{profile.name.toUpperCase()}</h1>
+                <div style={styles.underlineDivider} />
+                <div style={styles.jobTitle}>{profile.title}</div>
               </div>
-            )}
 
-            {/* Skills Card */}
-            {skills.length > 0 && (
-              <div style={styles.card}>
-                <div style={styles.sectionHeader}>SKILLS</div>
-                {skills.map((skill) => (
-                  <div key={skill.id} style={styles.skillBlock}>
-                    <strong style={styles.skillCategory}>
-                      {skill.category}
-                    </strong>
-                    <div style={styles.cardText}>- {skill.name}</div>
-                    {skill.details && (
-                      <div style={styles.skillSubtext}>{skill.details}</div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {/* Languages Card */}
-            {languages && languages.length > 0 && (
-              <div style={styles.card}>
-                <div style={styles.sectionHeader}>LANGUAGES</div>
-                {languages.map((lang) => (
-                  <div key={lang.id} style={{ marginBottom: "6px" }}>
-                    <strong style={styles.skillCategory}>{lang.name}</strong>
-                    {lang.details && (
-                      <div style={styles.cardText}>{lang.details}</div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {/* Interests Card */}
-            {interests && interests.length > 0 && (
-              <div style={styles.card}>
-                <div style={styles.sectionHeader}>INTERESTS</div>
-                {interests.map((item) => (
-                  <div key={item.id} style={{ marginBottom: "6px" }}>
-                    <div style={styles.cardText}>• {item.name}</div>
-                    {item.details && (
-                      <div style={styles.skillSubtext}>{item.details}</div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* RIGHT COLUMN */}
-          <div style={styles.rightColumn}>
-            {/* Name & Title */}
-            <div style={styles.headerTextGroup}>
-              <h1 style={styles.nameHeader}>{profile.name.toUpperCase()}</h1>
-              <div style={styles.underlineDivider} />
-              <div style={styles.jobTitle}>{profile.title}</div>
-            </div>
-            {/* Education Card */}
-            {education &&
-              education.length > 0 &&
-              (() => {
-                rightColumnCardCount++;
-                const isFirst = rightColumnCardCount === 1;
-                return (
-                  <div
-                    style={{
-                      ...styles.card,
-                      ...(isFirst ? styles.Negativecard : {}),
-                    }}
-                  >
-                    <div style={styles.sectionHeader}>EDUCATION</div>
-                    {education.map((edu) => (
-                      <div key={edu.id} style={styles.itemBlock}>
-                        <div style={styles.itemSubHeader}>
-                          <GraduationCap size={16} style={styles.itemIcon} />
-                          <strong>{edu.institution}</strong>, {edu.degree}
-                        </div>
-                        <div style={styles.itemDates}>
-                          {edu.period}
-                          {edu.grade && (
-                            <span style={styles.gradeBadge}>
-                              {" "}
-                              <br /> {edu.grade}
-                            </span>
+              {/* Education Card */}
+              {education &&
+                education.length > 0 &&
+                (() => {
+                  rightColumnCardCount++;
+                  const isFirst = rightColumnCardCount === 1;
+                  return (
+                    <div
+                      style={{
+                        ...styles.cardRight,
+                        ...(isFirst ? styles.NegativecardRight : {}),
+                      }}
+                    >
+                      <div style={styles.sectionHeader}>EDUCATION</div>
+                      {education.map((edu) => (
+                        <div key={edu.id} style={styles.itemBlock}>
+                          <div style={styles.itemSubHeader}>
+                            <GraduationCap size={16} style={styles.itemIcon} />
+                            <strong>{edu.institution}</strong>, {edu.degree}
+                          </div>
+                          <div style={styles.itemDates}>
+                            {edu.period}
+                            {edu.grade && (
+                              <span style={styles.gradeBadge}>
+                                <br /> {edu.grade}
+                              </span>
+                            )}
+                          </div>
+                          {edu.details && (
+                            <div style={styles.cardText}>{edu.details}</div>
                           )}
                         </div>
+                      ))}
+                    </div>
+                  );
+                })()}
 
-                        {edu.details && (
-                          <div style={styles.cardText}>{edu.details}</div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                );
-              })()}
-
-            {/* Work Experience Card */}
-            {experiences.length > 0 &&
-              (() => {
-                rightColumnCardCount++;
-                const isFirst = rightColumnCardCount === 1;
-                return (
-                  <div
-                    style={{
-                      ...styles.card,
-                      ...(isFirst ? styles.Negativecard : {}),
-                    }}
-                  >
-                    <div style={styles.sectionHeader}>WORK EXPERIENCE</div>
-                    {experiences.map((exp) => (
-                      <div key={exp.id} style={styles.itemBlock}>
-                        <div style={styles.itemSubHeader}>
-                          <Briefcase size={16} style={styles.itemIcon} />
-                          <strong>{exp.company}</strong>, {exp.role}
+              {/* Work Experience Card */}
+              {experiences.length > 0 &&
+                (() => {
+                  rightColumnCardCount++;
+                  const isFirst = rightColumnCardCount === 1;
+                  return (
+                    <div
+                      style={{
+                        ...styles.cardRight,
+                        ...(isFirst ? styles.NegativecardRight : {}),
+                      }}
+                    >
+                      <div style={styles.sectionHeader}>WORK EXPERIENCE</div>
+                      {experiences.map((exp) => (
+                        <div key={exp.id} style={styles.itemBlock}>
+                          <div style={styles.itemSubHeader}>
+                            <Briefcase size={16} style={styles.itemIcon} />
+                            <strong>{exp.company}</strong>, {exp.role}
+                          </div>
+                          <div style={styles.itemDates}>{exp.period}</div>
+                          <div style={{ marginTop: "4px" }}>
+                            <span style={styles.subLabel}>
+                              Main responsibilities:
+                            </span>
+                            {exp.achievements.map((ach, idx) => (
+                              <div
+                                key={idx}
+                                style={styles.bulletItem}
+                                dangerouslySetInnerHTML={{ __html: ach }}
+                              ></div>
+                            ))}
+                          </div>
                         </div>
-                        <div style={styles.itemDates}>{exp.period}</div>
-                        <div style={{ marginTop: "4px" }}>
-                          <span style={styles.subLabel}>
-                            Main responsibilities:
-                          </span>
-                          {exp.achievements.map((ach, idx) => (
-                            <div key={idx} style={styles.bulletItem}>
-                              - {ach}
-                            </div>
-                          ))}
+                      ))}
+                    </div>
+                  );
+                })()}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ==================== PAGE 2 ==================== */}
+      <div style={styles.pageNext}>
+        {/* IDENTICAL BACKGROUND DECORATION LAYER */}
+        <div style={styles.backgroundDesign}>
+          <div style={styles.bgShapeTopRight} />
+          <div style={styles.bgShapeBottomLeft} />
+        </div>
+
+        {/* FOREGROUND CONTENT LAYER FOR PAGE 2 */}
+        <div style={styles.contentLayerPage2}>
+          <div style={styles.contentGrid}>
+            {/* PAGE 2: LEFT COLUMN */}
+            <div style={styles.leftColumn}>
+              {/* Languages Card */}
+              {languages && languages.length > 0 && (
+                <div style={styles.card}>
+                  <div style={styles.sectionHeader}>LANGUAGES</div>
+                  {languages.map((lang) => (
+                    <div key={lang.id}>
+                      <strong style={styles.skillCategory}>{lang.name}</strong>
+                      {lang.details && (
+                        <div style={styles.cardText}>{lang.details}</div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Interests Card */}
+              {interests && interests.length > 0 && (
+                <div style={styles.card}>
+                  <div style={styles.sectionHeader}>INTERESTS</div>
+                  {interests.map((item) => (
+                    <div key={item.id}>
+                      <div style={styles.cardText}>• {item.name}</div>
+                      {item.details && (
+                        <div style={styles.skillSubtext}>{item.details}</div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* PAGE 2: RIGHT COLUMN */}
+            <div style={styles.rightColumn}>
+              {/* Projects Card */}
+              {projects.length > 0 && (
+                <div style={styles.cardRight}>
+                  <div style={styles.sectionHeader}>PROJECTS</div>
+                  {projects.map((proj) => (
+                    <div key={proj.id} style={styles.itemBlock}>
+                      <div style={styles.itemSubHeader}>
+                        <Code size={16} style={styles.itemIcon} />
+                        <strong>{proj.title}</strong> | {proj.category}
+                      </div>
+                      <p
+                        style={styles.cardText}
+                        dangerouslySetInnerHTML={{ __html: proj.description }}
+                      />
+                      {proj.techStack.length > 0 && (
+                        <div style={styles.techText}>
+                          Tech: {proj.techStack.join(", ")}
                         </div>
-                      </div>
-                    ))}
-                  </div>
-                );
-              })()}
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
 
-            {/* Projects Card */}
-            {projects.length > 0 && (
-              <div style={styles.card}>
-                <div style={styles.sectionHeader}>PROJECTS</div>
-                {projects.map((proj) => (
-                  <div key={proj.id} style={styles.itemBlock}>
-                    <div style={styles.itemSubHeader}>
-                      <Code size={16} style={styles.itemIcon} />
-                      <strong>{proj.title}</strong> | {proj.category}
-                    </div>
-                    <p style={styles.cardText}>{proj.description}</p>
-                    {proj.techStack.length > 0 && (
-                      <div style={styles.techText}>
-                        Tech: {proj.techStack.join(", ")}
+              {/* Certifications Card */}
+              {certificates.length > 0 && (
+                <div style={styles.cardRight}>
+                  <div style={styles.sectionHeader}>CERTIFICATIONS</div>
+                  {certificates.map((cert) => (
+                    <div key={cert.id} style={styles.itemBlock}>
+                      <div style={styles.itemSubHeader}>
+                        <Award size={16} style={styles.itemIcon} />
+                        <strong>{cert.title}</strong>
                       </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {/* Certifications Card */}
-            {certificates.length > 0 && (
-              <div style={styles.card}>
-                <div style={styles.sectionHeader}>CERTIFICATIONS</div>
-                {certificates.map((cert) => (
-                  <div key={cert.id} style={styles.itemBlock}>
-                    <div style={styles.itemSubHeader}>
-                      <Award size={16} style={styles.itemIcon} />
-                      <strong>{cert.title}</strong>
+                      <div style={styles.itemDates}>
+                        {cert.issuer} ({cert.date})
+                      </div>
                     </div>
-                    <div style={styles.itemDates}>
-                      {cert.issuer} ({cert.date})
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -283,15 +357,34 @@ export function TechTemplate({
 
 // STYLING DICTIONARY
 const styles: { [key: string]: React.CSSProperties } = {
+  documentRoot: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "0px",
+  },
   page: {
     width: "210mm",
     minHeight: "297mm",
-    // backgroundColor: "#FBEBD8",
     padding: "20px 24px",
     color: "#4A4A4A",
     fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
     boxSizing: "border-box",
     margin: "0 auto",
+    position: "relative",
+    pageBreakAfter: "always",
+    breakAfter: "page",
+  },
+  pageNext: {
+    width: "210mm",
+    minHeight: "297mm",
+    padding: "20px 24px",
+    color: "#4A4A4A",
+    fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+    boxSizing: "border-box",
+    margin: "0 auto",
+    position: "relative",
+    pageBreakAfter: "always",
+    breakAfter: "page",
   },
   backgroundDesign: {
     position: "absolute",
@@ -303,8 +396,6 @@ const styles: { [key: string]: React.CSSProperties } = {
     zIndex: 1,
     pointerEvents: "none",
   },
-
-  // Sample Decorative Shape 1 (Top Accent Slash)
   bgShapeTopRight: {
     position: "absolute",
     top: 0,
@@ -314,8 +405,6 @@ const styles: { [key: string]: React.CSSProperties } = {
     backgroundColor: "#e3e3e3",
     clipPath: "polygon(0 0, 0 100%, 100% 0)",
   },
-
-  // Sample Decorative Shape 2 (Bottom Decorative Box)
   bgShapeBottomLeft: {
     position: "absolute",
     bottom: 0,
@@ -326,12 +415,18 @@ const styles: { [key: string]: React.CSSProperties } = {
     opacity: 0.9,
     clipPath: "polygon(0 0, 0 100%, 100% 100%)",
   },
-
-  // Foreground Content Layer
   contentLayer: {
     position: "relative",
-    zIndex: 2, // Sits above backgroundDesign (zIndex: 1)
+    zIndex: 2,
     padding: "0px",
+    width: "100%",
+    height: "100%",
+    boxSizing: "border-box",
+  },
+  contentLayerPage2: {
+    position: "relative",
+    zIndex: 2,
+    paddingTop: "10px",
     width: "100%",
     height: "100%",
     boxSizing: "border-box",
@@ -368,7 +463,7 @@ const styles: { [key: string]: React.CSSProperties } = {
   Negativecard: {
     backgroundColor: "#FFFFFF",
     borderRadius: "8px",
-    padding: "16px",
+    padding: "14px",
     boxShadow: "0 2px 6px rgba(0, 0, 0, 0.04)",
     marginTop: "-40px",
     zIndex: 3,
@@ -420,6 +515,24 @@ const styles: { [key: string]: React.CSSProperties } = {
     borderRadius: "8px",
     padding: "16px",
     boxShadow: "0 2px 6px rgba(0, 0, 0, 0.04)",
+    breakInside: "avoid",
+    pageBreakInside: "avoid",
+  },
+  cardRight: {
+    backgroundColor: "#FFFFFF",
+    borderRadius: "8px",
+    padding: "16px 16px 4px 16px",
+    boxShadow: "0 2px 6px rgba(0, 0, 0, 0.04)",
+    breakInside: "avoid",
+    pageBreakInside: "avoid",
+  },
+  NegativecardRight: {
+    backgroundColor: "#FFFFFF",
+    borderRadius: "8px",
+    padding: "16px 16px 4px 16px",
+    boxShadow: "0 2px 6px rgba(0, 0, 0, 0.04)",
+    marginTop: "-40px",
+    zIndex: 3,
   },
   sectionHeader: {
     backgroundColor: "#febd88",
@@ -498,13 +611,12 @@ const styles: { [key: string]: React.CSSProperties } = {
     marginBottom: "2px",
   },
   skillBlock: {
-    marginBottom: "8px",
+    marginBottom: "3px",
   },
   skillCategory: {
     fontSize: "0.8rem",
     color: "#2C2C2C",
     display: "block",
-    marginBottom: "2px",
   },
   skillSubtext: {
     fontSize: "0.73rem",

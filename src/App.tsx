@@ -103,6 +103,7 @@ export function App() {
             data={masterData}
             config={buildConfig}
             onChangeConfig={setBuildConfig}
+            onChangeData={handleDataSave}
             onProceedToPrint={() => setActivePage("print")}
           />
         )}

@@ -170,3 +170,26 @@ body,
     color: #000000 !important;
   }
 }
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Prevent individual cards from splitting in half across pages */
+  .resume-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Prevent section headers from detaching from content */
+  .section-header {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+}

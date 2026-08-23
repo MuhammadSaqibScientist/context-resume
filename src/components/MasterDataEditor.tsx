@@ -405,6 +405,17 @@ export function MasterDataEditor({ data, onSave }: Props) {
                 onChange={(e) => updateProfile("github", e.target.value)}
               />
             </div>
+
+            {/* LinkedIn URL */}
+            <div>
+              <label style={labelStyle}>LinkedIn URL</label>
+              <input
+                style={styles.input}
+                placeholder="e.g. https://linkedin.com/in/username"
+                value={formData.profile?.linkedin || ""}
+                onChange={(e) => updateProfile("linkedin", e.target.value)}
+              />
+            </div>
           </div>
 
           {/* Summary Field */}
@@ -687,7 +698,7 @@ export function MasterDataEditor({ data, onSave }: Props) {
                 style={{
                   ...styles.input,
                   width: "calc(100% - 28px)",
-                  height: "80px",
+                  height: "240px",
                 }}
                 placeholder="Key achievement or responsibility..."
                 value={(exp.achievements || []).join("\n")}
@@ -807,7 +818,7 @@ export function MasterDataEditor({ data, onSave }: Props) {
                 style={{
                   ...styles.input,
                   width: "calc(100% - 28px)",
-                  height: "60px",
+                  height: "160px",
                 }}
                 placeholder="Description"
                 value={proj.description}
